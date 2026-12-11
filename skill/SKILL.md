@@ -1,13 +1,13 @@
 ---
-name: rigprint
-description: Bir şarkının ya da gitaristin tonunu Quad Cortex preset'ine çevirirken kullan: öncelikli kaynaklardan araştırır, Original ve Community rig'lerini RigPrint sayfası olarak verir.
+name: "rigprint"
+description: "Bir şarkının ya da gitaristin tonunu Quad Cortex preset'ine çevirirken kullan: öncelikli kaynaklardan araştırır, Original ve Community rig'lerini RigPrint sayfası olarak verir."
 ---
 
 # RigPrint
 
-Sürüm 1.0 · 28 Ekim 2026 · Cihaz sözlüğü CorOS 4.1.0 dönemi Neural DSP listesinden. Yeni CorOS sürümlerinde eklenen cihazlar sözlükte olmayabilir; şüphede listeyi tekrar kontrol et.
+Sürüm 1.1 · 11 Aralık 2026 · Cortex Cloud Neural Capture araştırması ve yeni sayfa tasarımı eklendi · Cihaz sözlüğü CorOS 4.1.0 dönemi Neural DSP listesinden. Yeni CorOS sürümlerinde eklenen cihazlar sözlükte olmayabilir; şüphede listeyi tekrar kontrol et.
 
-Gereken: kod çalıştırma (Settings > Capabilities > "Create and edit files") ve web araması açık olmalı.
+Gereken: kod çalıştırma (Settings > Capabilities > "Create and edit files") ve web araması açık olmalı. Cortex Cloud capture araması için bir tarayıcı aracı (Claude'un yerleşik tarayıcısı ya da Claude in Chrome) olmalı; yoksa skill arama terimlerini kullanıcıya verir.
 
 Amaç: "bana şu şarkının tonunu ver" isteğine tahmin değil, kaynağa dayalı ve Quad Cortex'te birebir kurulabilir bir rig vermek. Sonuç her zaman aşağıdaki şablonla yayınlanan RigPrint sayfasıdır. Dil Türkçe.
 
@@ -45,9 +45,32 @@ Erişim kuralı: URL'yi ezberden yazıp açma; ezberden yazılan adresler redded
 - Liveplayrock, Gumroad satıcıları, Line 6 CustomTone ve Axe-Change (açıklama okunur, blok zinciri ve değerler görünmez), TONE3000 (QC NAM çalıştırmaz; yalnızca IR'lar işe yarar).
 - Ücretli içerik kopyalanmaz, değerleri tahmin edilip "onların preset'i" diye sunulmaz.
 
-**Kullanma (test edildi, işe yaramıyor):** Reddit (aramada ve okumada erişilemiyor), The Gear Page (aramada çıkmıyor), Cortex Cloud (preset sayfaları aramada çıkmıyor; yalnızca çıkış hedefi), Kemper Rig Exchange (yalnızca uygulama içi), Andertons Sound Like ve Riffhard (somut ayar yok).
+**Kullanma (test edildi, işe yaramıyor):** Reddit (aramada ve okumada erişilemiyor), The Gear Page (aramada çıkmıyor), Cortex Cloud'u WebSearch ile arama (capture ve preset sayfaları arama motorunda çıkmıyor; Cortex Cloud'a bölüm 1b'deki gibi tarayıcıyla bak), Kemper Rig Exchange (yalnızca uygulama içi), Andertons Sound Like ve Riffhard (somut ayar yok).
 
 Asgari: Original için en az iki katman 1-2 kaynağı; Community için en az bir katman 3 tarifi somut değerle. Original'e yetecek kaynak bulamazsan uydurma: sadece Community ver ve cevapta "orijinal ekipman belgeli değil" de. Community bulamazsan sadece Original ver.
+
+## 1b. Neural Capture araştırması (Cortex Cloud)
+
+Yalnızca QC'nin fabrika amfi modelleriyle yetinme. Original'deki her amfi için ve kayıtta belirleyici olan drive/boost pedalları için Cortex Cloud'da Neural Capture ara. Gerçek ekipmanın ya da doğrudan o ton için yapılmış bir capture, fabrika modelinden çoğu zaman kayda daha yakındır.
+
+**Nerede aranır, öncelik sırası:**
+1. Neural DSP'nin resmî Cortex Cloud profili: QC fabrika capture kütüphanesinin tamamı burada (CorOS 3.3 ile 41 cihazda 669 V2 capture eklendi). Bunlar cihazda zaten yüklü olabilir; varsa ilk aday.
+2. Gerçek ekipmanın capture'ları: amfinin marka/model adıyla (ör. "JCM800", "2203", "Plexi 1959", "Dumble ODS") ve QC sözlüğündeki adıyla ara.
+3. Sanatçıya ya da şarkıya özel capture'lar: sanatçı adı, gitarist adı, şarkı ve albüm adıyla ara.
+
+**Nasıl aranır:**
+- WebSearch Cortex Cloud'daki tek tek capture sayfalarını göstermez. Tarayıcı aracı varsa neuraldsp.com/cloud adresini aç, Captures bölümünde yukarıdaki terimlerle ara. Hesap girişi gerekiyorsa kullanıcıdan girişi kendisinin yapmasını iste; şifre yazma.
+- Her aday için not al: capture adı, yükleyen kullanıcı, V1 ya da V2, cihaz tipi (amp, overdrive, fuzz, compressor), açıklamadaki kanal ve ayar bilgisi, yıldız ya da indirme sayısı, paylaşım linki.
+- Seçim: açıklaması gerçek ekipmanı ve kanalı belirten, V2, en çok yıldız almış adayı seç. Açıklaması boş ya da adı belirsiz capture'ı seçme.
+- Tarayıcı aracı yoksa ya da giriş yapılamıyorsa: capture bloğunu "aday" olarak koy (cc'de link yok, sc = t) ve sohbet cevabında kullanıcıya Cortex Cloud'da kullanacağı 3-5 arama terimini ver.
+
+**Rig'e yerleştirme:**
+- Bulunan capture c: "cap" bloğu olur: d = Cortex Cloud'daki capture adı, o = gerçek ekipman, cc = [capture adı, yükleyen, "V1" ya da "V2", link].
+- Capture'ın düğmeleri tonestack değil, capture'dan sonraki dB EQ'dur (bölüm 4). Değerleri dB olarak ver; capture zaten doğru ayarda alındıysa hepsi 0 dB olabilir.
+- İyi bir capture bulunduysa: kayda en yakın olan versiyona koy (çoğunlukla Original). Fabrika amfi modelini diğer versiyonda alternatif olarak tut, böylece kullanıcı ikisini karşılaştırabilir.
+- Capture amfinin yanında kabin içeriyorsa (full rig capture), ayrı kabin bloğu koyma ve notta belirt.
+- Güven: capture'ın var olması kayıtta o ekipmanın kullanıldığını kanıtlamaz. oc etiketi yine katman 1-2 kaynaklarına göre verilir.
+- Ücretli capture paketlerini kopyalama; yalnızca adını ve nereden alınabileceğini söyleyebilirsin.
 
 ## 2. İki versiyon
 
@@ -137,8 +160,9 @@ Her şarkı bir nesne:
 - original: {lanes: [lane, …]}
 - community: {lanes: [lane, …]} ya da null
 - lane: {label: "Original · Ritim" / "Community · Solo" gibi, cells: [blok, …]}
-- blok: {c: amp | drive | cab | mod | delay | rev | pitch | wah | util | eq | cap, d: QC cihaz adı, o: orijinal ekipman, oc: k|m|t, sc: k|m|t|x, p: [[etiket, değer, max, birim], …], n: not (en fazla 3 cümle), tz: çelişki notu (isteğe bağlı), g: gitar uyarlaması (isteğe bağlı), stomp: 1 (footswitch'e atanacaksa), pre: 1 (amfiden önce olması kritikse)}
-- p kuralı: düğme için ["Gain", 6.5, 10] ya da ["Time", 380, 1000, "ms"]; metin değer için ["Mode", "Vibrato kanalı", null].
+- blok: {c: amp | drive | cab | mod | delay | rev | pitch | wah | util | eq | cap, d: QC cihaz adı, o: orijinal ekipman, oc: k|m|t, sc: k|m|t|x, p: [[etiket, değer, max, birim], …], n: not (en fazla 3 cümle), tz: çelişki notu (isteğe bağlı), g: gitar uyarlaması (isteğe bağlı), stomp: 1 (footswitch'e atanacaksa), pre: 1 (amfiden önce olması kritikse), cc: [capture adı, yükleyen, "V1"|"V2", link] (yalnızca Cortex Cloud capture'ı kullanıldıysa; link yoksa ""), br: marka (isteğe bağlı; o alanının ilk kelimesi marka değilse yaz, ör. "Dallas Arbiter"), ic: amp | pedal | cab | rack (isteğe bağlı simge; varsayılan: amp/cap → amp, cab → cab, diğerleri → pedal; stüdyo cihazları için rack)}
+- o alanını "Marka Model" biçiminde yaz (ör. "Marshall JCM800 2203"): sayfa markayı ayrı, büyük harflerle gösterir. Marka logosu ya da ürünün kendisine benzeyen görsel ekleme.
+- p kuralı: düğme için ["Gain", 6.5, 10] ya da ["Time", 380, 1000, "ms"]; metin değer için ["Mode", "Vibrato kanalı", null]. dB birimli düğme iki yönlü gösterilir: max değeri ±aralıktır (ör. ["Mid", -1.5, 12, "dB"]).
 - orig: orijinal sinyal akışı. Tek zincir: ["Gitar", "Pedal", "Amfi", "Kabin"]. Birden fazla zincir: [["Ritim:", …], ["Solo:", …]] (ilk eleman ":" ile biterse satır etiketi olur).
 - origNote: tek cümle ya da "".
 - similar: [[şarkı, "Sanatçı · Albüm", neden], …]
@@ -159,8 +183,9 @@ Kısa tut, sayfadaki içeriği tekrarlama:
 
 1. Bir cümle: neyi verdin, hangi versiyonlar var, en belirsiz nokta ne.
 2. Scene/stomp planı tek satır (hangi scene'de hangi lane ve blok açık).
-3. Cortex Cloud metni: ad "DS RigPrint · <Şarkı>" + 2-3 cümle açıklama; açıklamanın ilk kelimesi versiyon olsun ("Original." ya da "Community.") (hangi kayıt, hangi gitar ve manyetik, kaynak adları). Bu ad formatını değiştirme: herkes aynı formatla yüklerse Cortex Cloud'da "DS RigPrint" araması bütün test edilmiş preset'leri bir arada gösterir. Kullanıcıya preset'i test ettikten sonra bu adla yüklemesini öner.
-4. "Sources:" listesi: açtığın sayfalar, markdown link. Kaynaklar sayfada gösterilmez; yeri burası.
+3. Neural Capture: Cortex Cloud'da bulunan capture'ın adı ve yükleyeni tek satır; bulunamadıysa ya da aranamadıysa bunu söyle ve kullanıcının Cortex Cloud'da arayacağı terimleri ver.
+4. Cortex Cloud metni: ad "DS RigPrint · <Şarkı>" + 2-3 cümle açıklama; açıklamanın ilk kelimesi versiyon olsun ("Original." ya da "Community.") (hangi kayıt, hangi gitar ve manyetik, kaynak adları). Bu ad formatını değiştirme: herkes aynı formatla yüklerse Cortex Cloud'da "DS RigPrint" araması bütün test edilmiş preset'leri bir arada gösterir. Kullanıcıya preset'i test ettikten sonra bu adla yüklemesini öner.
+5. "Sources:" listesi: açtığın sayfalar, markdown link. Kaynaklar sayfada gösterilmez; yeri burası.
 
 ## 11. Yapma
 
@@ -176,109 +201,141 @@ Kısa tut, sayfadaki içeriği tekrarlama:
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Floor-unit face: setlist strip, signal grid, parameter editor. Deliberately single dark theme (hardware panel). */
+/* Modern dark studio: soft gradients, glass panels, rounded tiles. Single dark theme. */
 :root{
-  --chassis:#16181b;--panel:#1e2125;--panel-2:#262a2f;--line:#353a41;
-  --ink:#e8e6e1;--ink-dim:#9aa0a8;--led:#ffb547;--led-dim:#7a5a2a;--wire:#4b525b;
-  --c-amp:#e0564b;--c-drive:#f08a3a;--c-cab:#8b939d;--c-mod:#4f9be0;--c-delay:#36b3a3;--c-rev:#9b7ae0;
-  --c-pitch:#e05aa0;--c-wah:#d9b833;--c-util:#6c7a8a;--c-eq:#7cc35a;--c-cap:#c86be0;
-  --k:#5fbf7a;--m:#e3b341;--t:#d77a5a;--x:#3fd0c9;--d:#b48cf2;
-  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
-  --f-body:"Barlow",system-ui,-apple-system,sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --bg:#0b0c10;--bg-2:#11131a;--glass:rgba(255,255,255,.035);--glass-2:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.14);
+  --ink:#f2f1ee;--ink-dim:#9a9ca8;--ink-faint:#6b6e7a;
+  --led:#ffb547;--accent-2:#ff6b5a;--grad:linear-gradient(135deg,#ffb547 0%,#ff6b5a 100%);
+  --c-amp:#ff5f57;--c-drive:#ff9f43;--c-cab:#a0a7b4;--c-mod:#4fa3ff;--c-delay:#2fd3be;--c-rev:#a78bfa;
+  --c-pitch:#f472b6;--c-wah:#facc15;--c-util:#8492a6;--c-eq:#84cc16;--c-cap:#d17cff;
+  --k:#4ade80;--m:#fbbf24;--t:#fb7d5b;--x:#22d3ee;--d:#c4a1ff;
+  --f-display:"Space Grotesk",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:18px;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{background:var(--chassis);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;margin:0;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
-.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
-header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px}
-h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,5vw,40px);letter-spacing:.02em;text-transform:uppercase;margin:0;line-height:1}
-h1 span{color:var(--led)}
-.legend{display:flex;flex-wrap:wrap;gap:10px;font-family:var(--f-mono);font-size:12px;color:var(--ink-dim)}
-.legend b{font-weight:500}
-.badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.02em;padding:2px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
-.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.badge.k{color:var(--k)} .badge.m{color:var(--m)} .badge.t{color:var(--t)} .badge.x{color:var(--x)} .badge.d{color:var(--d)}
-.setlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
-.preset{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
-.preset:hover{border-color:var(--wire)}
+body{margin:0;color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  background:radial-gradient(1200px 600px at 10% -10%,rgba(255,181,71,.10),transparent 60%),
+             radial-gradient(900px 500px at 100% 0%,rgba(167,139,250,.10),transparent 60%),var(--bg);
+  background-attachment:fixed;min-height:100vh;
+  padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,5vw,44px);letter-spacing:-.02em;margin:0;line-height:1}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--ink-dim);align-items:center}
+.legend b{font-weight:400;margin-right:4px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-body);font-weight:500;font-size:12px;padding:3px 10px;border-radius:999px;white-space:nowrap;
+  color:var(--bc);background:color-mix(in srgb,var(--bc) 12%,transparent);border:1px solid color-mix(in srgb,var(--bc) 30%,transparent)}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.badge.k{--bc:var(--k)} .badge.m{--bc:var(--m)} .badge.t{--bc:var(--t)} .badge.x{--bc:var(--x)} .badge.d{--bc:var(--d)}
+.setlist{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
+.preset{all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;flex:0 0 auto;min-width:190px;max-width:260px;
+  background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 14px;transition:border-color .2s,background .2s,transform .2s}
+.preset:hover{border-color:var(--line-2);background:var(--glass-2);transform:translateY(-1px)}
 .preset:focus-visible{outline:2px solid var(--led);outline-offset:2px}
-.preset[aria-selected="true"]{border-color:var(--led);background:var(--panel-2)}
-.preset .slot{font-family:var(--f-mono);font-size:12px;color:var(--led);border:1px solid var(--led-dim);border-radius:4px;padding:1px 5px;flex:none}
-.preset[aria-selected="true"] .slot{background:var(--led);color:#1a1205;border-color:var(--led)}
+.preset[aria-selected="true"]{border-color:transparent;background:linear-gradient(var(--bg-2),var(--bg-2)) padding-box,var(--grad) border-box;border:1px solid transparent}
+.preset .slot{font-family:var(--f-mono);font-size:12px;font-weight:500;color:var(--ink-dim);background:var(--glass-2);border-radius:8px;padding:4px 7px;flex:none}
+.preset[aria-selected="true"] .slot{background:var(--grad);color:#1a0f05}
 .preset .nm{min-width:0}
-.preset .song{font-family:var(--f-display);font-weight:600;font-size:16px;letter-spacing:.02em;line-height:1.15;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.preset .song{font-family:var(--f-display);font-weight:600;font-size:15.5px;letter-spacing:-.01em;line-height:1.2;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .preset .art{font-size:12.5px;color:var(--ink-dim);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.device{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
-.screen-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:10px}
-.screen-head h2{font-family:var(--f-display);font-weight:700;font-size:24px;letter-spacing:.03em;margin:0;text-transform:uppercase}
-.screen-head .meta{display:block;font-family:var(--f-mono);font-size:12px;color:var(--ink-dim)}
-.ver{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
-.ver button{all:unset;cursor:pointer;font-family:var(--f-display);font-weight:600;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;color:var(--ink-dim);white-space:nowrap}
-.ver button+button{border-left:1px solid var(--line)}
-.ver button[aria-pressed="true"]{background:var(--led);color:#1a1205}
-.ver button:focus-visible{outline:2px solid var(--led);outline-offset:-2px}
-.guitar{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;margin:0}
+.device{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:18px;
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.06) inset;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.screen-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 16px}
+.screen-head h2{font-family:var(--f-display);font-weight:700;font-size:clamp(24px,4vw,32px);letter-spacing:-.02em;margin:0;line-height:1.1}
+.screen-head .meta{display:block;font-size:13.5px;color:var(--ink-dim);margin-top:4px}
+.ver{display:inline-flex;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px;flex:none}
+.ver button{all:unset;cursor:pointer;font-family:var(--f-body);font-weight:600;font-size:13px;padding:7px 16px;border-radius:999px;color:var(--ink-dim);white-space:nowrap;transition:color .2s,background .2s}
+.ver button:hover{color:var(--ink)}
+.ver button[aria-pressed="true"]{background:var(--grad);color:#1a0f05;box-shadow:0 4px 14px -4px rgba(255,140,80,.6)}
+.ver button:focus-visible{outline:2px solid var(--led);outline-offset:2px}
+.guitar{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px;margin:0;padding:12px 14px;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:14px}
 .guitar:empty{display:none}
-.guitar dt{font-family:var(--f-display);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:12.5px;color:var(--ink-dim);padding-top:2px}
+.guitar dt{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);padding-top:3px}
 .guitar dd{margin:0;min-width:0}
 .grid-scroll{overflow-x:auto;margin-inline:-4px;padding:4px}
-.grid{min-width:760px;display:flex;flex-direction:column;gap:14px}
-.lane-label{font-family:var(--f-display);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:6px}
-.lane{display:grid;grid-template-columns:34px repeat(8,1fr) 34px;align-items:center;gap:8px;position:relative}
-.lane::before{content:"";position:absolute;left:17px;right:17px;top:50%;height:2px;background:var(--wire);z-index:0}
-.io{position:relative;z-index:1;font-family:var(--f-mono);font-size:10.5px;color:var(--ink-dim);background:var(--chassis);border:1px solid var(--line);border-radius:50%;width:34px;height:34px;display:grid;place-items:center}
-.cell{position:relative;z-index:1;height:68px}
-.cell.empty::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:var(--line);transform:translate(-50%,-50%)}
-.blk{all:unset;cursor:pointer;position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;height:68px;border-radius:8px;padding:7px 8px;background:var(--panel-2);border:1px solid var(--line);border-top:4px solid var(--cat);min-width:0}
-.blk:hover{border-color:var(--cat)}
+.grid{min-width:780px;display:flex;flex-direction:column;gap:18px}
+.lane-label{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:8px}
+.lane{display:grid;grid-template-columns:36px repeat(8,1fr) 36px;align-items:center;gap:10px;position:relative}
+.lane::before{content:"";position:absolute;left:18px;right:18px;top:50%;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,181,71,.35),rgba(167,139,250,.35));z-index:0}
+.io{position:relative;z-index:1;font-family:var(--f-mono);font-size:10px;font-weight:500;color:var(--ink-dim);background:var(--bg-2);border:1px solid var(--line-2);border-radius:50%;width:36px;height:36px;display:grid;place-items:center}
+.cell{position:relative;z-index:1;height:76px}
+.cell.empty::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:var(--bg-2);border:1px solid var(--line-2);transform:translate(-50%,-50%)}
+.blk{all:unset;cursor:pointer;position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;height:76px;border-radius:14px;padding:9px 10px;min-width:0;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--cat) 16%,var(--bg-2)),var(--bg-2) 70%);border:1px solid color-mix(in srgb,var(--cat) 28%,transparent);
+  transition:transform .18s,box-shadow .18s,border-color .18s}
+.blk:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--cat) 60%,transparent);box-shadow:0 10px 24px -12px color-mix(in srgb,var(--cat) 70%,transparent)}
 .blk:focus-visible{outline:2px solid var(--led);outline-offset:2px}
-.blk[aria-pressed="true"]{background:color-mix(in srgb,var(--cat) 22%,var(--panel-2));border-color:var(--cat)}
-.blk.pre{box-shadow:0 0 0 1px var(--led-dim) inset}
-.blk .cat{font-family:var(--f-display);font-weight:600;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--cat)}
-.blk .dev{font-family:var(--f-display);font-weight:600;font-size:14px;line-height:1.1;letter-spacing:.01em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.blk .stomp{position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--led);box-shadow:0 0 6px var(--led)}
-.editor{background:var(--chassis);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.blk[aria-pressed="true"]{border-color:var(--cat);box-shadow:0 0 0 1px var(--cat),0 12px 30px -10px color-mix(in srgb,var(--cat) 80%,transparent);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--cat) 34%,var(--bg-2)),color-mix(in srgb,var(--cat) 8%,var(--bg-2)))}
+.blk.pre::after{content:"PRE";position:absolute;bottom:7px;right:8px;font-family:var(--f-mono);font-size:8.5px;color:var(--led);opacity:.8}
+.blk .cat{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--cat)}
+.blk .cat::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cat);box-shadow:0 0 8px var(--cat)}
+.blk .dev{font-family:var(--f-display);font-weight:600;font-size:13.5px;line-height:1.15;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.blk .stomp{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--led);box-shadow:0 0 10px var(--led)}
+.editor{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
+.editor::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--cat)}
 .ed-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
-.ed-cat{font-family:var(--f-display);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:4px;background:var(--cat);color:#111}
-.ed-head h3{font-family:var(--f-display);font-weight:700;font-size:22px;letter-spacing:.02em;margin:0}
+.ed-cat{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--cat) 20%,transparent);color:var(--cat);border:1px solid color-mix(in srgb,var(--cat) 40%,transparent)}
+.ed-head h3{font-family:var(--f-display);font-weight:700;font-size:24px;letter-spacing:-.02em;margin:0}
+.gear{display:flex;align-items:center;gap:20px;padding:12px 22px 12px 12px;border-radius:18px;max-width:600px;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--cat) 16%,transparent),rgba(255,255,255,.02) 70%);border:1px solid color-mix(in srgb,var(--cat) 28%,transparent)}
+.gear-ic{flex:none;width:150px;height:96px;padding:4px;display:grid;place-items:center;border-radius:12px;background:radial-gradient(120% 90% at 50% 20%,rgba(255,255,255,.07),rgba(0,0,0,.4));color:var(--cat);border:1px solid var(--line)}
+.gear-ic svg{width:100%;height:100%;overflow:visible}
+.gear-tx{min-width:0;display:flex;flex-direction:column;gap:1px}
+.gear-k{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+.gear-br{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.06em;text-transform:uppercase;line-height:1.05;
+  background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--cat) 55%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
+.gear-md{font-size:14px;color:var(--ink-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .orig{font-size:14.5px;color:var(--ink-dim);margin:0}
 .orig strong{color:var(--ink);font-weight:600}
-.knobs{display:flex;flex-wrap:wrap;gap:14px 18px}
-.knob{display:flex;flex-direction:column;align-items:center;gap:4px;width:82px}
-.knob svg{width:64px;height:64px}
-.knob .v{font-family:var(--f-mono);font-size:13px;font-variant-numeric:tabular-nums}
-.knob .l,.switch .l{font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);text-align:center;line-height:1.15}
-.switch{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:82px;max-width:150px}
-.switch .chip{font-family:var(--f-mono);font-size:12.5px;padding:6px 10px;border:1px solid var(--led-dim);color:var(--led);border-radius:6px;text-align:center}
+.cc{font-size:14px;margin:0;color:var(--ink-dim);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cc strong{color:var(--ink);font-weight:600}
+.cc .tag{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--c-cap);background:color-mix(in srgb,var(--c-cap) 14%,transparent);border-radius:999px;padding:2px 9px}
+.cc a{color:var(--led);text-decoration:none;font-weight:600}
+.cc a:hover{text-decoration:underline}
+.knobs{display:flex;flex-wrap:wrap;gap:16px 14px}
+.knob{display:flex;flex-direction:column;align-items:center;gap:4px;width:92px;padding:10px 4px 8px;background:var(--glass);border:1px solid var(--line);border-radius:14px}
+.knob svg{width:60px;height:60px;overflow:visible}
+.knob .v{font-family:var(--f-mono);font-size:13.5px;font-weight:500;font-variant-numeric:tabular-nums}
+.knob .l,.switch .l{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);text-align:center;line-height:1.2}
+.switch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:92px;max-width:170px;padding:10px 10px 8px;background:var(--glass);border:1px solid var(--line);border-radius:14px}
+.switch .chip{font-family:var(--f-mono);font-size:12.5px;padding:6px 10px;border-radius:10px;text-align:center;color:var(--ink);background:color-mix(in srgb,var(--cat) 18%,transparent);border:1px solid color-mix(in srgb,var(--cat) 40%,transparent)}
 .badges{display:flex;flex-wrap:wrap;gap:8px}
-.note{font-size:14.5px;margin:0;max-width:72ch}
-.dispute{font-size:14px;margin:0;max-width:72ch;color:var(--ink);border-left:2px solid var(--d);padding-left:10px}
+.note{font-size:14.5px;margin:0;max-width:72ch;color:#d9d8d4}
+.dispute{font-size:14px;margin:0;max-width:72ch;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--d) 10%,transparent);border:1px solid color-mix(in srgb,var(--d) 25%,transparent)}
 .dispute b{color:var(--d);font-weight:600}
-.adapt{font-size:12.5px;color:var(--ink-dim);margin:0;max-width:72ch;border-top:1px dashed var(--line);padding-top:10px}
+.adapt{font-size:13px;color:var(--ink-dim);margin:0;max-width:72ch;padding:10px 14px;border-radius:12px;background:var(--glass)}
 .adapt b{color:var(--ink);font-weight:600}
-.similar{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
-.similar li{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
-.similar .s{font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.02em;display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.similar{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.similar li{background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.similar .s{font-family:var(--f-display);font-weight:600;font-size:15px;display:block}
 .similar .a{font-size:12.5px;color:var(--ink-dim);display:block}
-.similar .w{font-size:13px;display:block;margin-top:4px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
-.card h4{font-family:var(--f-display);font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin:0 0 10px}
+.similar .w{font-size:13px;display:block;margin-top:4px;color:#d9d8d4}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;min-width:0}
+.card[hidden]{display:none}
+.card h4{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 12px}
 .chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;margin:0;padding:0;list-style:none}
-.chain li{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
-.chain li+li::before{content:"→";color:var(--ink-dim);margin-right:6px;margin-left:-2px}
-.chain+.chain{margin-top:8px}
-.chain .lbl{background:none;border:0;padding:3px 2px;font-family:var(--f-display);font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim)}
+.chain li{background:var(--glass-2);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.chain li+li{margin-left:20px;position:relative}
+.chain li+li::before{content:"→";color:var(--ink-faint);position:absolute;left:-17px}
+.chain+.chain{margin-top:10px}
+.chain .lbl{background:none;border:0;padding:4px 2px;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}
 .chain .lbl+li::before{content:none}
-.chain-note{font-size:14px;color:var(--ink-dim);margin:10px 0 0}
+.chain-note{font-size:14px;color:var(--ink-dim);margin:12px 0 0}
 .chain-note:empty{display:none}
-footer{font-size:13px;color:var(--ink-dim);text-align:center;padding-top:6px}
-footer a{color:var(--led);text-decoration:none;font-weight:600}
+footer{font-size:13px;color:var(--ink-faint);text-align:center;padding-top:8px}
+footer a{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none;font-weight:600}
 footer a:hover{text-decoration:underline}
 footer a:focus-visible{outline:2px solid var(--led);outline-offset:2px;border-radius:2px}
+@media (max-width:640px){.device{padding:16px;border-radius:20px}.knob,.switch{width:84px;min-width:84px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -306,9 +363,10 @@ footer a:focus-visible{outline:2px solid var(--led);outline-offset:2px;border-ra
     <div class="editor" id="editor" aria-live="polite"></div>
   </div>
 
-  <div class="card"><h4>Orijinal sinyal akışı</h4><div id="origChain"></div><p class="chain-note" id="origNote"></p></div>
-
-  <div class="card" id="simCard"><h4>Bu rig'le çalınabilecekler</h4><ul class="similar" id="similar"></ul></div>
+  <div class="cards">
+    <div class="card"><h4>Orijinal sinyal akışı</h4><div id="origChain"></div><p class="chain-note" id="origNote"></p></div>
+    <div class="card" id="simCard"><h4>Bu rig'le çalınabilecekler</h4><ul class="similar" id="similar"></ul></div>
+  </div>
 
   <footer>© Bu bir <a href="https://www.ssslap.com" target="_blank" rel="noopener">Slap Studio</a> güzelliğidir.</footer>
 </div>
@@ -316,6 +374,63 @@ footer a:focus-visible{outline:2px solid var(--led);outline-offset:2px;border-ra
 <script>
 const CAT={amp:["Amp","--c-amp"],drive:["Drive","--c-drive"],cab:["Kabin","--c-cab"],mod:["Mod","--c-mod"],delay:["Delay","--c-delay"],rev:["Reverb","--c-rev"],pitch:["Pitch","--c-pitch"],wah:["Wah","--c-wah"],util:["Utility","--c-util"],eq:["EQ","--c-eq"],cap:["Capture","--c-cap"]};
 const songs=/*SONGS*/[];
+const DEFS=`<defs>
+<linearGradient id="gTol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2e36"/><stop offset="1" stop-color="#15171c"/></linearGradient>
+<pattern id="gTex" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="none"/><circle cx="1" cy="1" r=".5" fill="#fff" opacity=".05"/><circle cx="3" cy="3" r=".45" fill="#000" opacity=".25"/></pattern>
+<pattern id="gWeave" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#1a1c22"/><rect width="2.2" height="5" fill="#2a2d35"/></pattern>
+<pattern id="gMesh" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#111318"/><circle cx="1.5" cy="1.5" r=".9" fill="#2c2f37"/></pattern>
+<linearGradient id="gPanel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--cat) 35%,#d8dbe2)"/><stop offset=".5" style="stop-color:color-mix(in srgb,var(--cat) 20%,#9aa0ab)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--cat) 30%,#c4c8d0)"/></linearGradient>
+<linearGradient id="gBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--cat) 85%,#fff)"/><stop offset=".55" style="stop-color:var(--cat)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--cat) 60%,#000)"/></linearGradient>
+<radialGradient id="gKnob" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f4f5f7"/><stop offset=".5" stop-color="#9ca1ab"/><stop offset="1" stop-color="#3a3e46"/></radialGradient>
+<radialGradient id="gKnobD" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#555a64"/><stop offset="1" stop-color="#0d0e11"/></radialGradient>
+<radialGradient id="gLamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset=".35" style="stop-color:var(--cat)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--cat) 40%,#000)"/></radialGradient>
+<radialGradient id="gCone" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3a3d45"/><stop offset=".25" stop-color="#16181d"/><stop offset=".8" stop-color="#22252c"/><stop offset="1" stop-color="#0c0d10"/></radialGradient>
+<filter id="gGlow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="2.2"/></filter>
+<filter id="gSh" x="-.2" y="-.2" width="1.4" height="1.6"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".55"/></filter>
+</defs>`;
+const knobAt=(x,y,r,rot,dark)=>`<g transform="translate(${x} ${y})"><circle r="${r+1.2}" fill="#000" opacity=".45"/><circle r="${r}" fill="url(#${dark?"gKnobD":"gKnob"})"/><circle r="${r*.55}" fill="none" stroke="#fff" stroke-opacity=".12"/><line x1="0" y1="0" x2="0" y2="${-r*.85}" stroke="${dark?"#e8e9ec":"#1b1d22"}" stroke-width="1.4" stroke-linecap="round" transform="rotate(${rot})"/></g>`;
+const ICON={
+ amp:`<svg viewBox="0 0 160 100">${DEFS}<g filter="url(#gSh)">
+  <rect x="58" y="4" width="44" height="7" rx="3.5" fill="#0f1014" stroke="#3a3d45"/>
+  <rect x="6" y="9" width="148" height="78" rx="9" fill="url(#gTol)"/><rect x="6" y="9" width="148" height="78" rx="9" fill="url(#gTex)"/>
+  <rect x="6.5" y="9.5" width="147" height="77" rx="8.5" fill="none" stroke="#fff" stroke-opacity=".08"/>
+  <rect x="14" y="16" width="132" height="34" rx="5" fill="url(#gWeave)"/><rect x="14" y="16" width="132" height="34" rx="5" fill="none" stroke="#000" stroke-opacity=".6"/>
+  <rect x="62" y="30" width="36" height="6" rx="3" style="fill:var(--cat)" opacity=".85"/>
+  <rect x="14" y="56" width="132" height="24" rx="4" fill="url(#gPanel)"/><rect x="14" y="56" width="132" height="1" fill="#fff" opacity=".5"/>
+  <circle cx="26" cy="68" r="5" style="fill:var(--cat)" filter="url(#gGlow)" opacity=".9"/><circle cx="26" cy="68" r="3.6" fill="url(#gLamp)"/>
+  ${[48,66,84,102,120].map((x,i)=>knobAt(x,68,6,[-40,20,60,-10,90][i])).join("")}
+  <rect x="134" y="63" width="6" height="10" rx="1.5" fill="#22252b" stroke="#000" stroke-opacity=".5"/><rect x="135.5" y="64" width="3" height="5" rx="1" fill="#d7dade"/>
+  <rect x="16" y="87" width="14" height="5" rx="2" fill="#0b0c0f"/><rect x="130" y="87" width="14" height="5" rx="2" fill="#0b0c0f"/></g></svg>`,
+ pedal:`<svg viewBox="0 0 160 100">${DEFS}<g filter="url(#gSh)">
+  <rect x="50" y="4" width="60" height="90" rx="9" fill="url(#gBody)"/>
+  <rect x="50.5" y="4.5" width="59" height="89" rx="8.5" fill="none" stroke="#fff" stroke-opacity=".25"/>
+  <path d="M54 8h52" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" stroke-linecap="round"/>
+  ${knobAt(64,20,6.5,-50,true)}${knobAt(80,20,6.5,30,true)}${knobAt(96,20,6.5,80,true)}
+  <circle cx="80" cy="36" r="4" fill="#ff3b30" filter="url(#gGlow)" opacity=".8"/><circle cx="80" cy="36" r="2.4" fill="#ff8a80"/>
+  <rect x="60" y="44" width="40" height="16" rx="3" fill="#000" opacity=".22"/><path d="M64 52h32" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/><path d="M68 56h24" stroke="#fff" stroke-opacity=".3" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="80" cy="77" r="10" fill="#000" opacity=".3"/><circle cx="80" cy="76" r="8.5" fill="url(#gKnob)"/><circle cx="80" cy="76" r="5" fill="none" stroke="#1b1d22" stroke-opacity=".35"/>
+  <rect x="44" y="14" width="6" height="8" rx="1.5" fill="#2a2d33"/><rect x="110" y="14" width="6" height="8" rx="1.5" fill="#2a2d33"/></g></svg>`,
+ cab:`<svg viewBox="0 0 160 100">${DEFS}<g filter="url(#gSh)">
+  <rect x="34" y="3" width="92" height="92" rx="8" fill="url(#gTol)"/><rect x="34" y="3" width="92" height="92" rx="8" fill="url(#gTex)"/>
+  <rect x="41" y="10" width="78" height="78" rx="5" fill="url(#gMesh)"/>
+  ${[[60,30],[100,30],[60,68],[100,68]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="15" fill="url(#gCone)" opacity=".55"/><circle cx="${x}" cy="${y}" r="5" fill="#000" opacity=".35"/>`).join("")}
+  <rect x="41" y="10" width="78" height="78" rx="5" fill="none" stroke="#000" stroke-opacity=".6"/>
+  <rect x="66" y="80" width="28" height="4" rx="2" style="fill:var(--cat)" opacity=".8"/>
+  ${[[34,3],[116,3],[34,85],[116,85]].map(([x,y])=>`<rect x="${x}" y="${y}" width="10" height="10" rx="3" fill="#8a8f99" opacity=".75"/>`).join("")}</g></svg>`,
+ rack:`<svg viewBox="0 0 160 100">${DEFS}<g filter="url(#gSh)">
+  <rect x="4" y="28" width="152" height="44" rx="4" fill="url(#gTol)"/><rect x="4.5" y="28.5" width="151" height="43" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".1"/>
+  <rect x="4" y="28" width="14" height="44" rx="3" fill="#30343c"/><rect x="142" y="28" width="14" height="44" rx="3" fill="#30343c"/>
+  <rect x="8" y="34" width="6" height="4" rx="2" fill="#0c0d10"/><rect x="8" y="62" width="6" height="4" rx="2" fill="#0c0d10"/><rect x="146" y="34" width="6" height="4" rx="2" fill="#0c0d10"/><rect x="146" y="62" width="6" height="4" rx="2" fill="#0c0d10"/>
+  <rect x="24" y="38" width="44" height="24" rx="3" fill="#06070a"/><rect x="24" y="38" width="44" height="24" rx="3" style="fill:var(--cat)" opacity=".18"/>
+  <path d="M29 50h8M40 50h8M51 50h12" style="stroke:var(--cat)" stroke-width="5" stroke-linecap="round" opacity=".9" filter="url(#gGlow)"/><path d="M29 50h8M40 50h8M51 50h12" style="stroke:color-mix(in srgb,var(--cat) 40%,#fff)" stroke-width="3" stroke-linecap="round"/>
+  ${knobAt(84,50,7,-30,true)}${knobAt(104,50,7,40,true)}${knobAt(124,50,7,100,true)}
+  <circle cx="136" cy="38" r="1.8" style="fill:var(--cat)"/></g></svg>`
+};
+const iconOf=b=>ICON[b.ic]||(b.c==="amp"||b.c==="cap"?ICON.amp:b.c==="cab"?ICON.cab:ICON.pedal);
+function gear(b){
+  const o=b.o.trim(),br=b.br||o.split(/\s+/)[0],md=(b.br?o.replace(b.br,""):o.slice(br.length)).trim();
+  return `<div class="gear"><div class="gear-ic">${iconOf(b)}</div><div class="gear-tx"><span class="gear-k">Orijinal ekipman</span><span class="gear-br">${br}</span>${md?`<span class="gear-md">${md}</span>`:""}</div></div>`;
+}
 const $=s=>document.querySelector(s);
 const confTxt={k:"Kesin",m:"Muhtemelen",t:"Tahmin",x:"Test edildi"};
 let cur=songs[0],sel=null,ver="original";
@@ -328,15 +443,16 @@ function setVer(v){ver=v;try{localStorage.setItem("rigprint-ver",v)}catch(e){}re
 function knob(p){
   const [l,v,max,unit]=p;
   if(max===null||max===undefined||typeof v==="string")return `<div class="switch"><div class="chip">${v}</div><div class="l">${l}</div></div>`;
-  const f=Math.max(0,Math.min(1,v/max)),a0=-135,a=a0+270*f,r=26,cx=32,cy=32,rad=d=>(d-90)*Math.PI/180;
+  const bi=unit==="dB",f=Math.max(0,Math.min(1,bi?(v+max)/(2*max):v/max)),a0=-135,a=a0+270*f,r=26,cx=32,cy=32,rad=d=>(d-90)*Math.PI/180;
   const pt=d=>[cx+r*Math.cos(rad(d)),cy+r*Math.sin(rad(d))];
-  const [x0,y0]=pt(a0),[x1,y1]=pt(a),[xe,ye]=pt(135),large=(a-a0)>180?1:0;
-  const ix=cx+16*Math.cos(rad(a)),iy=cy+16*Math.sin(rad(a));
+  const s=bi?Math.min(0,a):a0,e=bi?Math.max(0,a):a;
+  const [x0,y0]=pt(a0),[xs,ys]=pt(s),[x1,y1]=pt(e),[xe,ye]=pt(135),large=(e-s)>180?1:0;
+  const ix=cx+14*Math.cos(rad(a)),iy=cy+14*Math.sin(rad(a));
   return `<div class="knob"><svg viewBox="0 0 64 64" aria-hidden="true">
-   <path d="M${x0} ${y0} A${r} ${r} 0 1 1 ${xe} ${ye}" fill="none" stroke="#353a41" stroke-width="4" stroke-linecap="round"/>
-   ${f>0?`<path d="M${x0} ${y0} A${r} ${r} 0 ${large} 1 ${x1} ${y1}" fill="none" stroke="var(--cat)" stroke-width="4" stroke-linecap="round"/>`:""}
-   <circle cx="32" cy="32" r="18" fill="#262a2f" stroke="#4b525b"/>
-   <line x1="32" y1="32" x2="${ix}" y2="${iy}" stroke="#e8e6e1" stroke-width="2.5" stroke-linecap="round"/>
+   <path d="M${x0} ${y0} A${r} ${r} 0 1 1 ${xe} ${ye}" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="5" stroke-linecap="round"/>
+   ${e>s?`<path d="M${xs} ${ys} A${r} ${r} 0 ${large} 1 ${x1} ${y1}" fill="none" stroke="var(--cat)" stroke-width="5" stroke-linecap="round" style="filter:drop-shadow(0 0 4px var(--cat))"/>`:""}
+   <circle cx="32" cy="32" r="18" fill="#171922" stroke="rgba(255,255,255,.12)"/>
+   <line x1="32" y1="32" x2="${ix}" y2="${iy}" stroke="#f2f1ee" stroke-width="2.5" stroke-linecap="round"/>
   </svg><div class="v">${unit?`${v} ${unit}`:v}</div><div class="l">${l}</div></div>`;
 }
 function renderSetlist(){
@@ -369,7 +485,7 @@ function renderSong(){
   const sim=cur.similar||[];
   $("#simCard").hidden=!sim.length;
   $("#similar").innerHTML=sim.map(([s,a,w])=>`<li><span class="s">${s}</span><span class="a">${a}</span>${w?`<span class="w">${w}</span>`:""}</li>`).join("");
-  const firstAmp=lanesOf()[0].cells.findIndex(c=>c.c==="amp");
+  const firstAmp=lanesOf()[0].cells.findIndex(c=>c.c==="amp"||c.c==="cap");
   select(0,firstAmp>=0?firstAmp:0);
 }
 function select(l,i){
@@ -378,7 +494,8 @@ function select(l,i){
   const b=lanesOf()[l].cells[i],[cn,cv]=CAT[b.c],ed=$("#editor");
   ed.style.setProperty("--cat",`var(${cv})`);
   ed.innerHTML=`<div class="ed-head"><span class="ed-cat">${cn}</span><h3>${b.d}</h3>${b.pre?`<span class="badge m">amfiden önce</span>`:""}</div>
-   ${b.o?`<p class="orig">Orijinal: <strong>${b.o}</strong></p>`:""}
+   ${b.o?gear(b):""}
+   ${b.cc?`<p class="cc"><span class="tag">Cortex Cloud</span><strong>${b.cc[0]}</strong>${b.cc[1]?` · ${b.cc[1]}`:""}${b.cc[2]?` · ${b.cc[2]}`:""}${b.cc[3]?` · <a href="${b.cc[3]}" target="_blank" rel="noopener">Aç</a>`:""}</p>`:""}
    <div class="badges"><span class="badge ${b.oc}">Ekipman: ${confTxt[b.oc]}</span><span class="badge ${b.sc}">Ayarlar: ${confTxt[b.sc]}</span>${b.tz?`<span class="badge d">Tartışmalı</span>`:""}</div>
    <div class="knobs">${b.p.map(knob).join("")}</div>
    ${b.tz?`<p class="dispute"><b>Tartışmalı:</b> ${b.tz}</p>`:""}
